@@ -3,7 +3,6 @@
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
 [![Node version][node]][node-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -17,10 +16,7 @@
 [node]: https://img.shields.io/node/v/@simple-release/core.svg
 [node-url]: https://nodejs.org
 
-[deps]: https://img.shields.io/librariesio/release/npm/@simple-release/core
-[deps-url]: https://libraries.io/npm/@simple-release%2Fcore
-
-[size]: https://packagephobia.com/badge?p=@simple-release/core
+[size]: https://badgen.net/packagephobia/install/@simple-release/core
 [size-url]: https://packagephobia.com/result?p=@simple-release/core
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/simple-release/tests.yml?branch=main
