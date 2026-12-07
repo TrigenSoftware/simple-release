@@ -28,9 +28,9 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
     Nothing is validated at this point — a typo in the repository or the filename shows up only as an authentication error at publish time.
 
-2.  Change the `release` job of the [release workflow](/github-action/release-automation/): grant it the `id-token: write` permission, drop `registry-url` from `actions/setup-node` and `npm-token` from the action step — there is no token to pass — and use Node.js 24:
+2.  Change the `release` job of the [release workflow](/github-action/release-automation/): grant it the `id-token: write` permission, drop `registry-url` from `actions/setup-node` and `npm-token` from the action step — there is no token to pass — and keep Node.js at 24 or later:
 
-    ```yaml title=".github/workflows/release.yml" {8,20-21,25}
+    ```yaml title=".github/workflows/release.yml" {10,21}
     jobs:
       # ...the check and pull-request jobs stay as they are
       release:
@@ -47,16 +47,16 @@ import { Aside, Steps } from '@astrojs/starlight/components'
           - name: Install pnpm
             uses: pnpm/action-setup@v6
             with:
-              version: 11
+              version: 12
           - name: Install Node.js
-            uses: actions/setup-node@v6
+            uses: actions/setup-node@v7
             with:
               node-version: 24
               cache: 'pnpm'
           - name: Install dependencies
             run: pnpm install
           - name: Release
-            uses: TrigenSoftware/simple-release-action@v2
+            uses: TrigenSoftware/simple-release-action@v3
             with:
               workflow: release
               github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -81,7 +81,7 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 
 The registration is bound to the workflow file, so the [snapshot flow](/github-action/snapshot-release/) is better kept in `release.yml` than in a workflow of its own: a `snapshot` input on the `workflow_dispatch` trigger routes a run to a snapshot job, while pushes and comments keep running the regular flow because the input is empty for them.
 
-```yaml title=".github/workflows/release.yml" {4-7,15,26,29,45}
+```yaml title=".github/workflows/release.yml" {4-7,15,28,31,42,51}
 name: Release
 on:
   workflow_dispatch:
@@ -119,16 +119,16 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install
       - name: Publish snapshot
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: snapshot
           github-token: ${{ secrets.GITHUB_TOKEN }}

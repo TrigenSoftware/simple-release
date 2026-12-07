@@ -105,9 +105,9 @@ Fill the workflow from the repository, not from assumptions:
 
 - **Default branch** — `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`, or `git symbolic-ref --short refs/remotes/origin/HEAD`. Used in the `on.push.branches` trigger.
 - **Node.js version** — in priority order: `.nvmrc` or `.node-version` file (then prefer `node-version-file` over a hardcoded `node-version` in `actions/setup-node`), the minimum major satisfying `engines.node`, `volta.node`, existing CI workflows. Fall back to the current LTS major.
-- **Package manager version** — if `package.json` has a `packageManager` field, use `pnpm/action-setup` **without** a `version` input — it reads the field. Otherwise infer the major from `pnpm-lock.yaml`'s `lockfileVersion` (`'6.0'` → pnpm 8, `'9.0'` → pnpm 9 or 10 — prefer the latest and tell the user what you assumed). npm needs no setup beyond `actions/setup-node`.
+- **Package manager version** — if `package.json` has a `packageManager` field, use `pnpm/action-setup` **without** a `version` input — it reads the field. Otherwise infer the major from `pnpm-lock.yaml`'s `lockfileVersion` (`'6.0'` → pnpm 8, `'9.0'` → pnpm 9 or later — prefer the latest major and tell the user what you assumed). npm needs no setup beyond `actions/setup-node`.
 - **Registry** — default `https://registry.npmjs.org`. If `publishConfig.registry` or `.npmrc` points to GitHub Packages (`npm.pkg.github.com`): set that `registry-url` plus `scope: '@owner'` in `actions/setup-node`, pass `npm-token: ${{ secrets.GITHUB_TOKEN }}`, and add `packages: write` to the release job permissions. GitHub Packages requires the package scope to match the repository owner — flag a mismatch instead of publishing into the void.
-- **npm authentication** — an `NPM_TOKEN` secret by default. Trusted publishing when the user chose it, or when the repository's existing workflows already publish that way (`id-token: write` on the publishing job and no npm token). Its prerequisites, per the npm docs: the public npm registry (not GitHub Packages), GitHub-hosted runners, npm CLI 11.5.1 or later — use `node-version: 24` in the publishing jobs, Node.js 22 ships npm 10 — and packages that already exist on npm, because the trusted publisher is registered in the package settings. Check every published package with `npm view <name> version`; a 404 means its first version has to be published with a token or by hand, tell the user. Documentation: <https://simple-release.js.org/github-action/trusted-publishing/>.
+- **npm authentication** — an `NPM_TOKEN` secret by default. Trusted publishing when the user chose it, or when the repository's existing workflows already publish that way (`id-token: write` on the publishing job and no npm token). Its prerequisites, per the npm docs: the public npm registry (not GitHub Packages), GitHub-hosted runners, npm CLI 11.5.1 or later — use Node.js 24 or later in the publishing jobs, Node.js 22 ships npm 10 — and packages that already exist on npm, because the trusted publisher is registered in the package settings. Check every published package with `npm view <name> version`; a 404 means its first version has to be published with a token or by hand, tell the user. Documentation: <https://simple-release.js.org/github-action/trusted-publishing/>.
 - **Existing workflows** — reuse the action versions and conventions the repository already has where they don't conflict with this setup.
 
 ## Generate the Config
@@ -183,7 +183,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Context check
         id: check
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: check
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -199,7 +199,7 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v7
       - name: Create or update pull request
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -216,17 +216,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
       - name: Release
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: release
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -240,7 +240,7 @@ Variations:
 - **npm project** — drop the `Install pnpm` step, use `cache: 'npm'` and `run: npm ci`.
 - **Node.js GitHub Action project** — keep the package manager and Node.js setup and the install step in the `release` job (the configured `build` command needs them), but drop `registry-url` and `npm-token`: publishing pushes git refs, not registry packages.
 - **No publishing** (`publish.skip` in the config) — drop `registry-url` and `npm-token` from the `release` job.
-- **Trusted publishing** — in the `release` job add `id-token: write` to `permissions`, drop `registry-url` from `actions/setup-node` and `npm-token` from the action step, and use `node-version: 24`; the config needs nothing. The snapshot flow then lives in the same workflow file — see the snapshot add-on.
+- **Trusted publishing** — in the `release` job add `id-token: write` to `permissions`, drop `registry-url` from `actions/setup-node` and `npm-token` from the action step, and use Node.js 24 or later; the config needs nothing. The snapshot flow then lives in the same workflow file — see the snapshot add-on.
 - **GitHub Packages** — see the registry point in the toolchain section.
 
 ### Manual release add-on
@@ -271,7 +271,7 @@ on:
 
 ```yaml
       - name: Create or update pull request
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -321,17 +321,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
       - name: Publish snapshot
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: snapshot
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -366,7 +366,7 @@ jobs:
     steps:
       # ...the same checkout, package manager, Node.js 24, and install steps as the release job, without registry-url
       - name: Publish snapshot
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: snapshot
           github-token: ${{ secrets.GITHUB_TOKEN }}
