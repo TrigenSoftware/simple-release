@@ -1,8 +1,11 @@
 ---
 title: Project
-description: The project adapter knows how to bump and publish a project — extend it to support any package manager or platform.
+description: The project adapter knows how to bump and publish a project - extend it to support any package manager or platform.
 sidebar:
   order: 3
+head:
+  - tag: title
+    content: 'Project API: custom project types | Simple Release'
 ---
 
 A **project** ties everything together: it owns the [manifest](/js-api/manifest/), computes the next version from commits, generates the changelog, and knows how to publish. The bundled project types cover [npm](/project-types/npm/), [pnpm](/project-types/pnpm/), and [GitHub Actions](/project-types/github-action/) — a custom one makes the whole pipeline work for any platform.

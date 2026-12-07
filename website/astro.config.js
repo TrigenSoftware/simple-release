@@ -58,8 +58,8 @@ export default defineConfig({
         {
           tag: 'meta',
           attrs: {
-            name: 'twitter:card',
-            content: 'summary_large_image'
+            property: 'og:image:alt',
+            content: 'Simple Release: release automation for Conventional Commits'
           }
         },
         {
@@ -67,6 +67,13 @@ export default defineConfig({
           attrs: {
             name: 'twitter:image',
             content: 'https://simple-release.js.org/og-image.jpg'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image:alt',
+            content: 'Simple Release: release automation for Conventional Commits'
           }
         },
         isProduction && {
@@ -85,6 +92,8 @@ export default defineConfig({
           }
         }
       ].filter(Boolean),
+      // Social cards of the pages: full titles and their own images in place of the site-wide one above
+      routeMiddleware: './src/route-data.ts',
       social: [
         {
           label: 'GitHub',

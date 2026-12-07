@@ -1,8 +1,11 @@
 ---
 title: Releaser
-description: The releaser chains release steps into a pipeline — bump, commit, tag, push, publish, release — with options for every step.
+description: The releaser chains release steps into a pipeline - bump, commit, tag, push, publish, release - with options for every step.
 sidebar:
   order: 5
+head:
+  - tag: title
+    content: 'Releaser API: the release pipeline | Simple Release'
 ---
 
 The **Releaser** runs the release as a chain of steps. Calling a step method queues it; `run()` executes the queue in order. This makes the pipeline explicit — every flow, including the [GitHub Action](/js-api/github-action/) ones, is just a different chain.

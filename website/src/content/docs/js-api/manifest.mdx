@@ -1,8 +1,11 @@
 ---
 title: Manifest
-description: The manifest adapter reads and writes the project version — package.json out of the box, any file format with a custom adapter.
+description: The manifest adapter reads and writes the project version - package.json out of the box, any file format with a custom adapter.
 sidebar:
   order: 2
+head:
+  - tag: title
+    content: 'Manifest API: read and write versions | Simple Release'
 ---
 
 A **manifest** is the file that owns the project version — `package.json` for JavaScript projects, `pyproject.toml` for Python, `Cargo.toml` for Rust. The manifest adapter is the only place that knows how to read and write it, so supporting a new platform starts here.
