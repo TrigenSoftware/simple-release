@@ -108,7 +108,7 @@ export default defineConfig({
         llmsTxt({
           description: 'Simple Release automates version bumps, changelogs, GitHub releases and npm publishing from a Conventional Commits history, for single packages and monorepos, with a GitHub Action and a JavaScript API.',
           details: [
-            '- Most projects run it with the GitHub Action `TrigenSoftware/simple-release-action@v2`: every push opens or updates a release pull request with the version bump and the changelog, and a squash merge of that pull request tags the release, publishes the packages and creates the GitHub release.',
+            '- Most projects run it with the GitHub Action `TrigenSoftware/simple-release-action@v3`: every push opens or updates a release pull request with the version bump and the changelog, and a squash merge of that pull request tags the release, publishes the packages and creates the GitHub release.',
             '- A `.simple-release.json` file in the repository root picks the project type with a query, such as `["@simple-release/pnpm#PnpmWorkspacesProject", { "mode": "fixed" }]`, and the action installs the addons the config names.',
             '- Project types and hostings are addons: `@simple-release/npm` and `@simple-release/pnpm` release single packages and workspaces in fixed or independent mode, `@simple-release/node-gha` releases JavaScript GitHub Actions, and `@simple-release/github` creates GitHub releases and pull requests. With `@simple-release/core` you can script your own pipeline or write an adapter for any other platform.'
           ].join('\n'),
