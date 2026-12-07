@@ -41,17 +41,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 12
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: pnpm install
       - name: Publish snapshot
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: snapshot
           github-token: ${{ secrets.GITHUB_TOKEN }}

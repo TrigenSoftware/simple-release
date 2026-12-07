@@ -40,7 +40,7 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v7
       - name: Create or update pull request
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           workflow: pull-request
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -82,7 +82,7 @@ For [independent monorepos](/project-types/pnpm/#pnpmworkspacesproject), the `bu
         type: string
 # ...
       - name: Create or update pull request
-        uses: TrigenSoftware/simple-release-action@v2
+        uses: TrigenSoftware/simple-release-action@v3
         with:
           # ...
           bump-by-project: ${{ inputs.by-project }}
