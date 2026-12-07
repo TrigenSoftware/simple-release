@@ -1,8 +1,11 @@
 ---
 title: Config
-description: The config loader — find the .simple-release file, validate requirements, and instantiate addons from queries.
+description: The config loader - find the .simple-release file, validate requirements, and instantiate addons from queries.
 sidebar:
   order: 6
+head:
+  - tag: title
+    content: 'Config API: load the .simple-release file | Simple Release'
 ---
 
 `@simple-release/config` loads the [config file](/getting-started/configuration/) and turns addon [queries](/getting-started/configuration/#project-query) into instances. It is how the [GitHub Action](/js-api/github-action/) reads the project setup, and it works the same in your own scripts.

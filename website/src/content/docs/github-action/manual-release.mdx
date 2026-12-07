@@ -1,8 +1,11 @@
 ---
 title: Manual Release
-description: Force a version, release type, or prerelease from a workflow dispatch form — the release still goes through the same pull request.
+description: Force a version, release type, or prerelease from a workflow dispatch form - the release still goes through the same pull request.
 sidebar:
   order: 3
+head:
+  - tag: title
+    content: 'Manual releases from a workflow dispatch | Simple Release'
 ---
 
 Sometimes the next version shouldn't be derived from commits: you want to promote a batch of fixes to a minor, cut a major on your own schedule, or start a prerelease line. A **manual release** forces the bump through a workflow dispatch form — and still goes through the same release pull request, so nothing is released without review.

@@ -1,8 +1,11 @@
 ---
 title: Hosting
-description: The hosting adapter creates releases and pull requests on the git hosting — GitHub out of the box, anything else with a custom adapter.
+description: The hosting adapter creates releases and pull requests on the git hosting - GitHub out of the box, anything else with a custom adapter.
 sidebar:
   order: 4
+head:
+  - tag: title
+    content: 'Hosting API: releases on any git hosting | Simple Release'
 ---
 
 A **hosting** represents the git hosting service: the `release` step asks it to create releases, the `pullRequest` step — release pull requests. [GitHub](/hostings/github/) is bundled; a custom adapter brings the same flow to GitLab, Gitea, or an internal service.
