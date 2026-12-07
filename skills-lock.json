@@ -1,29 +1,61 @@
 {
-  "version": 2,
   "skills": {
+    "chrome-mcp": {
+      "commit": "290dd96c7a4264a3b9448f4c14853c606b55b431",
+      "computedHash": "d77f1a4ee5f431bcbc2954cf72fb2da053d8568b51917eb97b1594bb31fa2e6d",
+      "skillPath": "skills/chrome-mcp/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
     "conventional-commit-message": {
-      "source": "conventional-changelog/conventional-changelog",
-      "sourceType": "github",
+      "commit": "17789c8fed57fb2831fb6f91b6d55e5210ffb08a",
+      "computedHash": "ca7c5705c61159b955cd3022f035c839bdded58e06b8641dd875df34e3919a44",
       "skillPath": "skills/conventional-commit-message/SKILL.md",
-      "computedHash": "ca7c5705c61159b955cd3022f035c839bdded58e06b8641dd875df34e3919a44"
+      "source": "conventional-changelog/conventional-changelog",
+      "sourceType": "github"
+    },
+    "item-by-item": {
+      "commit": "290dd96c7a4264a3b9448f4c14853c606b55b431",
+      "computedHash": "d77c18e1ff8942cea5b99f87545e41b3de618c84421feb9a0730af3338aeaf07",
+      "skillPath": "skills/item-by-item/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "project": {
+      "commit": "290dd96c7a4264a3b9448f4c14853c606b55b431",
+      "computedHash": "8639ae8be1a2038b928a4a31cb03913e9ea4a3a16570286ce5e2cf2e7417f18a",
+      "skillPath": "skills/project/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "setup-simple-release-action": {
-      "source": "TrigenSoftware/simple-release",
-      "sourceType": "github",
+      "commit": "91a90eb6f4ed7be630068a1dae90bc273b728612",
+      "computedHash": "1bcce8c33ac51ab49086af8601f9598fcd4a6bd8c7dc51704a6c63613aac7e03",
       "skillPath": "skills/setup-simple-release-action/SKILL.md",
-      "computedHash": "1bcce8c33ac51ab49086af8601f9598fcd4a6bd8c7dc51704a6c63613aac7e03"
+      "source": "TrigenSoftware/simple-release",
+      "sourceType": "github"
     },
     "simple-release-action": {
-      "source": "TrigenSoftware/simple-release",
-      "sourceType": "github",
+      "commit": "91a90eb6f4ed7be630068a1dae90bc273b728612",
+      "computedHash": "e30793cc93aa7e2ba0a31c31a5e9eee343c20b9caeba05d0a45c1f60567b3942",
       "skillPath": "skills/simple-release-action/SKILL.md",
-      "computedHash": "91b51ca3fda685cd532b2fd349d5da4b70bc5661f2e76a014876d7dbe5189242"
+      "source": "TrigenSoftware/simple-release",
+      "sourceType": "github"
     },
     "unit-tests": {
-      "source": "TrigenSoftware/scripts",
-      "sourceType": "github",
+      "commit": "290dd96c7a4264a3b9448f4c14853c606b55b431",
+      "computedHash": "7e47e16f5e5976124f5c67295215121ab66ac5f4e9cea5711c9a6d629df32137",
       "skillPath": "skills/unit-tests/SKILL.md",
-      "computedHash": "c8dba59fb9c504a0ab5cd8ba80829b641a845cbeb2648a682d7e8dcbbc005a47"
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
