@@ -14,7 +14,7 @@ import { ComposedProjectManifest } from './composed.js'
 describe('core', () => {
   describe('manifest', () => {
     describe('ComposedProjectManifest', () => {
-      it('should read project name from ', async () => {
+      it('should read project name', async () => {
         const manifest = new ComposedProjectManifest(
           new PackageJsonManifest(
             getMockFilePath('public-package.json')

@@ -381,6 +381,8 @@ export abstract class Project {
     const nextVersion = semver.inc(
       version,
       getReleaseType(releaseType, version, prereleaseIdentifier),
+      // The overload without options takes no undefined identifier
+      undefined,
       prereleaseIdentifier,
       getPrereleaseIdentifierBase(snapshot)
     )
