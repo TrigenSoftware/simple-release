@@ -152,7 +152,7 @@ describe('core', () => {
         // Reading a directory in place of the changelog file fails.
         await fs.mkdir(changelogPath)
 
-        await expect(addReleaseNotes(changelogPath, stringToIterable(notes))).rejects.toThrow()
+        await expect(addReleaseNotes(changelogPath, stringToIterable(notes))).rejects.toThrow('EISDIR')
         expect(await fs.readdir(dir)).toEqual(['CHANGELOG.md'])
       })
     })

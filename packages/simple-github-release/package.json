@@ -57,7 +57,7 @@
   "dependencies": {
     "@octokit/rest": "^22.0.0",
     "@simple-libs/child-process-utils": "^2.0.0",
-    "@simple-libs/hosted-git-info": "^2.0.0",
+    "@simple-libs/hosted-git-info": "^2.0.1",
     "argue-cli": "^3.0.0",
     "lilconfig": "^3.0.0",
     "new-github-release-url": "^2.0.0",
