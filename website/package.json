@@ -37,6 +37,6 @@
   },
   "devDependencies": {
     "sharp": "^0.35.6",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.0"
   }
 }
