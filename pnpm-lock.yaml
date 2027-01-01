@@ -298,11 +298,11 @@ importers:
         specifier: ^0.43.2
         version: 0.43.2(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))(supports-color@7.2.0)(typescript@6.0.3)
       '@fontsource/inter':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.0
+        version: 6.0.2
       '@fontsource/space-grotesk':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.0
+        version: 6.0.2
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
@@ -817,11 +817,11 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
 
-  '@fontsource/inter@5.3.0':
-    resolution: {integrity: sha512-RofMylZmjlJEfELXeNHFWBRcSs75rGU/6bV2S2jfnvv/3rPXPGe0LgUJTklcHZ9lM4OZmAVFhcJPnACfb91A3g==}
+  '@fontsource/inter@6.0.2':
+    resolution: {integrity: sha512-lQb2D94cYgDZBCXDv8N9LUyogl7BaUOoCsn1moNssfGnNXQ0tb237OOjIor8CbF4j6i0QGPwn1pLi501eKofog==}
 
-  '@fontsource/space-grotesk@5.3.0':
-    resolution: {integrity: sha512-ksnGizDPXIDuvqcTYTSrmZ+evx9sDlS8rp7+42BQ7wU+spt3twEoXfbJz672C+5CLg6VeUQwRy5RXshWb67LcQ==}
+  '@fontsource/space-grotesk@6.0.2':
+    resolution: {integrity: sha512-8gK8Ap75z//mHyxKNRoMByYel89sJ421bC9p1PDShgcqIWnrtr3PoSZOVSxVL/2OMxNBskpc5UR4D7EzWCTWgQ==}
 
   '@gwhitney/detect-indent@7.0.1':
     resolution: {integrity: sha512-7bQW+gkKa2kKZPeJf6+c6gFK9ARxQfn+FKy9ScTBppyKRWH2KzsmweXUoklqeEiHiNVWaeP5csIdsNq6w7QhzA==}
@@ -4751,9 +4751,9 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.4
 
-  '@fontsource/inter@5.3.0': {}
+  '@fontsource/inter@6.0.2': {}
 
-  '@fontsource/space-grotesk@5.3.0': {}
+  '@fontsource/space-grotesk@6.0.2': {}
 
   '@gwhitney/detect-indent@7.0.1': {}
 
